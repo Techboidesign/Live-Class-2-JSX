@@ -5,13 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pricing Plans — JSX version</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <!-- Import map: React + lucide-react load as ES modules (same pattern as a bundled app) -->
+    <script type="importmap">
+    {
+        "imports": {
+            "react": "https://esm.sh/react@18.3.1",
+            "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+            "lucide-react": "https://esm.sh/lucide-react@1.8.0?external=react"
+        }
+    }
+    </script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
 </head>
 <body>
     <div id="root"></div>
     <script type="text/babel" data-type="module">
+        import React from 'react';
+        import { createRoot } from 'react-dom/client';
+        import { Check } from 'lucide-react';
+
         // Components can be used INSIDE other components — this is called "composition"
         // This Button component is small, but it keeps button styling/logic in one place
         // "variant" defaults to "secondary" if not provided — this is called a default parameter
@@ -38,7 +50,7 @@
                             {features.map((feature, i) => (
                                 // "key" helps React track which items changed - using index (i) is OK for static lists
                                 <li key={i}>
-                                    <span className="checkmark">✓</span>
+                                    <Check className="checkmark" size={14} strokeWidth={2} aria-hidden />
                                     {feature}
                                 </li>
                             ))}
@@ -74,6 +86,18 @@
                 buttonText: 'Get Pro',
                 buttonVariant: 'primary',
             };
+            const enterprisePlan = {
+                title: 'Enterprise',
+                price: 'Custom',
+                includesText: 'Everything in Pro, plus:',
+                features: [
+                    'Dedicated support',
+                    'SSO and advanced security',
+                    'Custom contracts and SLAs',
+                ],
+                buttonText: 'Contact sales',
+                buttonVariant: 'secondary',
+            };
 
             return (
                 // <> is a React Fragment - it groups elements without adding extra HTML divs
@@ -84,13 +108,14 @@
                         {/* This is the same as writing: title="Hobby" price="Free" includesText="Includes:" etc. */}
                         <PricingCard {...hobbyPlan} />
                         <PricingCard {...proPlan} />
+                        <PricingCard {...enterprisePlan} />
                     </div>
                 </>
             );
         }
 
         // This tells React to render our App component into the <div id="root"> element
-        const root = ReactDOM.createRoot(document.getElementById('root'));
+        const root = createRoot(document.getElementById('root'));
         root.render(<App />);
     </script>
 </body>
