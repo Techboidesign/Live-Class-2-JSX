@@ -11,6 +11,7 @@
 
 // "import" pulls in the Button component from its folder
 // This is how components connect to each other in a real project
+import { Check } from 'lucide-react';
 import Button from '../Button/Button';
 import './PricingCard.css';
 
@@ -28,7 +29,7 @@ function PricingCard({ title, priceAmount, pricePeriod, includesText, features, 
                     <ul className="features-list">
                         {features.map((feature, i) => (
                             <li key={i}>
-                                <span className="checkmark">✓</span>
+                                <Check className="checkmark" size={14} strokeWidth={2} aria-hidden />
                                 {feature}
                             </li>
                         ))}

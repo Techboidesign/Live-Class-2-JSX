@@ -68,7 +68,6 @@
 
 .checkmark {
     color: #26251e;
-    font-size: 14px;
     margin-right: 10px;
-    font-weight: 400;
+    flex-shrink: 0;
 }

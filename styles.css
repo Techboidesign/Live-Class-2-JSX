@@ -1,9 +1,15 @@
+/* =============================================================================
+   Global reset — strips default browser spacing; box-sizing keeps padding sane
+   ============================================================================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* -----------------------------------------------------------------------------
+   Page canvas — full viewport, warm off-white (#f7f7f4), centers the pricing row
+   ----------------------------------------------------------------------------- */
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: #f7f7f4;
@@ -14,6 +20,9 @@ body {
     padding: 20px;
 }
 
+/* -----------------------------------------------------------------------------
+   Pricing row — horizontal flex, 24px gap; holds both plan cards
+   ----------------------------------------------------------------------------- */
 .cards-container {
     display: flex;
     flex-direction: row;
@@ -23,6 +32,9 @@ body {
     align-items: flex-start;
 }
 
+/* -----------------------------------------------------------------------------
+   Plan card — fixed width 320px, taller min-height, soft panel (#f2f1ed)
+   ----------------------------------------------------------------------------- */
 .card {
     display: flex;
     flex-direction: column;
@@ -34,11 +46,13 @@ body {
     flex-shrink: 0;
 }
 
+/* Upper stack: title, price, features (button sits below via margin-top: auto) */
 .card-top {
     display: flex;
     flex-direction: column;
 }
 
+/* Plan name — 22px, relaxed weight, near-black */
 .card-title {
     font-size: 22px;
     line-height: 28px;
@@ -47,6 +61,7 @@ body {
     margin-bottom: 8px;
 }
 
+/* Price line — muted brown-gray; wraps amount + optional “/mo.” */
 .card-price {
     font-size: 20px;
     color: rgba(38, 37, 30, 0.5);
@@ -60,21 +75,25 @@ body {
     color: rgba(38, 37, 30, 0.5);
 }
 
+/* Smaller suffix next to the dollar amount (e.g. “/mo.”) */
 .card-price-period {
     font-size: 14px;
     color: rgba(38, 37, 30, 0.5);
 }
 
+/* Block under price: “Includes” copy + bullet list */
 .card-content {
     margin-bottom: 32px;
 }
 
+/* Lead-in above the feature list */
 .includes-text {
     font-size: 16px;
     color: rgba(38, 37, 30, 0.5);
     margin: 16px 0px;
 }
 
+/* Feature list — no bullets; each row is flex (check + text) */
 .features-list {
     list-style: none;
     padding: 0;
@@ -88,13 +107,22 @@ body {
     color: #26251e;
 }
 
+/* Check glyph — spacing from feature text; stays visible when text wraps */
 .checkmark {
     color: #26251e;
-    font-size: 14px;
     margin-right: 10px;
+    flex-shrink: 0;
+}
+
+/* HTML demo: text “✓” sizing (JSX variant may differ) */
+span.checkmark {
+    font-size: 14px;
     font-weight: 400;
 }
 
+/* -----------------------------------------------------------------------------
+   CTAs — pill shape; secondary = light gray; .primary = dark filled button
+   ----------------------------------------------------------------------------- */
 .download-button {
     margin-top: auto;
     width: fit-content;
@@ -130,6 +158,9 @@ body {
     background-color: #333;
 }
 
+/* -----------------------------------------------------------------------------
+   Demo badge — fixed top center; small white chip over the page
+   ----------------------------------------------------------------------------- */
 .page-label {
     position: fixed;
     top: 16px;
