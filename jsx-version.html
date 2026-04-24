@@ -69,7 +69,10 @@
                 title: 'Hobby',
                 price: 'Free',
                 includesText: 'Includes:',
-                features: ['No credit card required', 'Limited Agent requests', 'Limited Tab completions'],
+                features: ['No credit card required', 
+                    'Limited Agent requests', 
+                    'Limited Tab completions',
+                ],
                 buttonText: 'Download',
                 buttonVariant: 'secondary',
             };
@@ -88,12 +91,27 @@
             };
             const enterprisePlan = {
                 title: 'Enterprise',
-                price: 'Custom',
+                price: '$99/mo.',
                 includesText: 'Everything in Pro, plus:',
                 features: [
-                    'Dedicated support',
-                    'SSO and advanced security',
-                    'Custom contracts and SLAs',
+                    'SSO and SCIM',
+                    'Priority support & SLA',
+                    'Invoice billing',
+                    'Dedicated onboarding',
+                ],
+                buttonText: 'Contact sales',
+                buttonVariant: 'secondary',
+            };
+            const customPlan = {
+                title: 'Custom Plan',
+                price: 'Custom',
+                includesText: 'Make your own plan',
+                features: [ 
+                    'Custom pricing',
+                    'Custom features',
+                    'Custom integrations',
+                    'Custom support',
+                    'Custom onboarding',
                 ],
                 buttonText: 'Contact sales',
                 buttonVariant: 'secondary',
@@ -109,6 +127,7 @@
                         <PricingCard {...hobbyPlan} />
                         <PricingCard {...proPlan} />
                         <PricingCard {...enterprisePlan} />
+                        <PricingCard {...customPlan} />
                     </div>
                 </>
             );
